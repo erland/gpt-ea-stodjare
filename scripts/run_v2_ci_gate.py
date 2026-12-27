@@ -140,6 +140,12 @@ def main() -> int:
     if not step("gpt_distributions", [py, "scripts/validate_distributions.py", "--project-root", "."]):
         write_report(report_path, report); print(json.dumps(report, ensure_ascii=False, indent=2)); return 1
 
+    if not step("generated_delivery_contract", [py, "scripts/validate_generated_delivery.py",
+                "--project-root", ".", "--dist-dir", "dist", "--project-zip",
+                f"dist/ea-stodjare-project-{version}.zip", "--version", version,
+                "--require-current-targets"]):
+        write_report(report_path, report); print(json.dumps(report, ensure_ascii=False, indent=2)); return 1
+
     if not step("isolated_skill_and_engine_imports",
                 [py, "scripts/check_packaged_skill_dependencies.py",
                  "--project-root", ".", "--version", version]):

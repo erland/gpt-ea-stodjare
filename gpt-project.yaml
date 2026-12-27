@@ -3,7 +3,7 @@ project:
   id: ea-stodjare
   name: EA Stödjare
   language: sv
-  version: 2.0.0
+  version: 2.3.0
   description: Enterprise architecture-stöd med verifierbar kanonisk YAML-modell,
     evidens, metamodell och kontrollerad migrering.
 development:
@@ -12,18 +12,14 @@ development:
   human_readable_status: PROJECT_STATUS.md
   project_documentation:
   - README.md
+  - PROJECT.md
+  - STATUS.md
   - PROJECT_STATUS.md
 structure:
-  canonical_root: custom-gpt
+  canonical_root: canonical
   instructions:
-    path: custom-gpt
+    path: canonical
     required: true
-  conversation_starters:
-    path: src/conversation-starters
-    required: false
-  runtime_policy:
-    path: src/runtime-policy
-    required: false
   knowledge:
     path: custom-gpt/knowledge
     required: true
@@ -53,6 +49,12 @@ structure:
     path: dist
     generated: true
     create_when_needed: true
+  conversation_starters:
+    path: src/conversation-starters
+    required: false
+  runtime_policy:
+    path: src/runtime-policy
+    required: false
 runtime:
   primary: none
   chat_zip:
@@ -61,9 +63,6 @@ runtime:
     role: peer_distribution
     allow_richer_runtime_than_custom_gpt: true
     entrypoint: START-HERE.md
-    schema: schemas/chat-zip-runtime.schema.json
-    policy: src/runtime-policy/chat-zip-runtime-policy.md
-    model: docs/chat-zip-runtime.md
     start_here_template: templates/START-HERE.chat.md.tpl
     layout:
       assistant: assistant
@@ -74,13 +73,29 @@ runtime:
       runtime: runtime
     include:
       instructions:
-      - custom-gpt/instructions.md
+      - canonical/core.md
+      - canonical/skills/**
       knowledge:
       - custom-gpt/knowledge/**
       schemas:
       - schemas/**
       scripts:
-      - scripts/**
+      - scripts/validate_project.py
+      - scripts/detect_project_profile.py
+      - scripts/resolve_project_metamodel.py
+      - scripts/resolve_quality_rules.py
+      - scripts/change_control.py
+      - scripts/generate_derived_views.py
+      - scripts/generate_markdown.py
+      - scripts/generate_confluence.py
+      - scripts/generator_context.py
+      - scripts/presentation_contract.py
+      - scripts/export_documents.py
+      - scripts/migrate_v1_to_v2.py
+      - scripts/migrate_rev80_to_v2.py
+      - scripts/verify_v1_v2_migration.py
+      - scripts/selftest_ea_engine.py
+      - scripts/docx-pagebreak.lua
     exclude:
     - docs/**
     - tests/**
@@ -102,9 +117,6 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: claude_project
-    schema: schemas/claude-portable-runtime.schema.json
-    policy: src/runtime-policy/claude-portable-runtime-policy.md
-    model: docs/claude-portable-runtime.md
     project:
       instructions: project/instructions.md
       knowledge: project/knowledge
@@ -118,9 +130,6 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: opencode_workspace
-    schema: schemas/opencode-runtime.schema.json
-    policy: src/runtime-policy/opencode-runtime-policy.md
-    model: docs/opencode-runtime.md
     layout:
       instructions: AGENTS.md
       config: opencode.json
@@ -133,15 +142,6 @@ runtime:
     skills:
       enabled: true
       directory: .opencode/skills
-      definitions:
-      - id: gpt-project-workflow
-        name: gpt-project-workflow
-        description: Planera, återuppta och fortsätt ett GPT Byggaren-projekt utifrån
-          faktisk projektstatus.
-        references:
-        - docs/dynamic-planning.md
-        - docs/resume-flow.md
-        - docs/next-step-recommendation.md
     validation:
       require_agents_md: true
       require_runtime_contract: true
@@ -149,9 +149,6 @@ runtime:
     enabled: true
     role: peer_distribution
     mode: openai_plugin
-    schema: schemas/plugin-runtime.schema.json
-    policy: src/runtime-policy/plugin-runtime-policy.md
-    model: docs/plugin-runtime.md
     layout:
       manifest_file: plugin.json
       skills: skills
@@ -176,9 +173,6 @@ runtime:
     - Platform limits are configuration values and must be easy to update.
     - Custom GPT and Chat ZIP are peer distribution targets derived from the same
       canonical contract.
-    schema: schemas/custom-gpt-compilation.schema.json
-    policy: src/runtime-policy/custom-gpt-compilation-policy.md
-    model: docs/custom-gpt-compilation.md
     instruction:
       mode: compressed
       max_characters: 8000
@@ -205,6 +199,12 @@ runtime:
       block_on_instruction_limit: true
       block_on_knowledge_limit: true
       block_on_misleading_core_functionality: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 skills:
   contract_version: 1
   mode: inferred
@@ -257,6 +257,7 @@ skills:
     - scripts/generator_context.py
     - scripts/presentation_contract.py
     - scripts/export_documents.py
+  schema: schemas/skill-contract.schema.json
 engine:
   enabled: true
   release_repository: erland/gpt-ea-stodjare
@@ -318,6 +319,7 @@ capabilities:
       level: required
     external_tools:
       level: optional
+  recommendation_mode: inferred_from_use_case
 tools:
   contract_version: 1
   tools:
@@ -447,17 +449,6 @@ tools:
     mutates_workspace: true
     working_directory: workspace
     runtime_fallback: manual
-analysis:
-  model: docs/analysis-model.md
-  recommendation_schema: schemas/analysis-recommendation.schema.json
-  policy: src/runtime-policy/analysis-policy.md
-  profiles:
-  - simple
-  - standard
-  - zip_first_advanced
-  - workflow_research_heavy
-  infer_technical_choices_from_use_case: true
-  ask_only_for_unresolved_business_choices: true
 project_hygiene:
   enabled: true
   history_source: git
@@ -467,19 +458,12 @@ project_hygiene:
   remove_local_test_outputs: true
   avoid_duplicate_canonical_sources: true
   run_before_release: true
-  model: docs/project-hygiene.md
-  schema: schemas/project-hygiene.schema.json
-  policy: src/runtime-policy/project-hygiene-policy.md
   classify_files: true
   safe_auto_remove_only: true
   review_when_uncertain: true
   validate_internal_references: true
   validate_distribution_contents: true
   final_hygiene_is_release_gate: true
-  final_model: docs/final-project-hygiene.md
-  final_policy: src/runtime-policy/final-hygiene-policy.md
-  report_schema: schemas/project-hygiene-report.schema.json
-  script: scripts/project_hygiene.py
   modes:
   - checkpoint
   - final
@@ -506,14 +490,15 @@ build:
   build_opencode_zip: true
   build_plugin_zip: true
   direct_downloads_without_github: true
+  build_claude_plugin_zip: true
 release:
   github:
     optional: false
     version_source: github_release_tag
     tag_pattern: v{semver}
-    build_on_published_release: true
+    build_on_published_release: false
     workflow: .github/workflows/release.yml
-    trigger: release.published
+    trigger: push.tags / workflow_dispatch
     permissions:
     - contents:write
     run_tests: true
@@ -528,8 +513,7 @@ release:
     - plugin_zip_when_enabled
     - checksums
     - delivery_manifest
-    policy: src/runtime-policy/github-release-policy.md
-    model: docs/github-release-flow.md
+    - claude_plugin_zip_when_enabled
     enabled: true
     default: true
   local:
@@ -584,7 +568,6 @@ artifacts:
   legacy_mapping:
     project_zip: project_package
     chat_zip: runtime_package
-    custom_gpt_zip: runtime_package
     claude_project_zip: runtime_package
     claude_skills_zip: runtime_package
     opencode_zip: runtime_package
@@ -592,6 +575,7 @@ artifacts:
     validation_report: validation_report
     parity_report: parity_report
     checksums: checksums
+    claude_plugin_zip: runtime_package
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -601,8 +585,8 @@ workspace_state:
     portable: true
     separate_from_assistant: true
     artifact: project_package
-    description: GPT-projektet som användaren utvecklar är ett portabelt workspace
-      separat från GPT Byggarens runtimepaket.
+    description: EA Stödjares projekt är ett portabelt workspace separat från assistentens
+      runtimepaket.
   state:
     requirement: required
     persistence: required
@@ -610,17 +594,16 @@ workspace_state:
     format: yaml
     path: project-status.yaml
     conversation_fallback: false
-    description: Projektets maskinläsbara status är auktoritativ och ska göra fortsatt
-      arbete oberoende av tidigare chatthistorik.
+    description: Projektets maskinläsbara status är auktoritativ för utveckling; användarens
+      EA-modell finns i dess egna projektfiler.
   runtime_preferences:
     chat: conversation_or_file
     agent: workspace_file
 workflow:
   mode: explicit_state_machine
-  policy: src/runtime-policy/operational-execution-policy.md
   current_state_source: project-status.yaml
   execution_rule: one_state_or_bounded_goal_per_step
-  validator: scripts/validate_model_robustness.py
+  validator: scripts/run_v2_ci_gate.py
   initial_analysis_in_chat: true
   development_plan_artifact: development_plan
   create_project_package_on_first_execution_step: true
@@ -683,19 +666,6 @@ workflow:
   - update_structured_status_after_pass
   - rebuild_project_zip_when_required
   - recommend_next_step_from_actual_state
-planning:
-  mode: dynamic
-  model: docs/dynamic-planning.md
-  schema: schemas/development-plan.schema.json
-  policy: src/runtime-policy/planning-policy.md
-  derive_from_analysis: true
-  persist_markdown_before_project_creation: true
-  copy_into_project_on_first_execution_step: true
-  allow_inserted_corrective_steps: true
-  allow_step_merge: true
-  allow_step_skip: true
-  allow_step_split: true
-  plan_is_guiding_not_mechanical: true
 file_classification:
   classes:
   - CANONICAL
@@ -728,10 +698,6 @@ knowledge_architecture:
   canonical_root: custom-gpt/knowledge
   behavior_rules_belong_in_instructions_or_policy: true
 platform_validation:
-  model: docs/platform-validation.md
-  schema: schemas/platform-validation.schema.json
-  policy: src/runtime-policy/platform-validation-policy.md
-  report_template: templates/custom-gpt-validation-report.md.tpl
   validate_built_distribution: true
   checks:
     instruction_length: true
@@ -749,10 +715,7 @@ platform_validation:
     blocked: false
   same_rules_for_local_ci_and_release: true
 runtime_parity:
-  model: docs/runtime-parity.md
-  schema: schemas/runtime-parity.schema.json
-  policy: src/runtime-policy/runtime-parity-policy.md
-  report_template: templates/runtime-parity-report.md.tpl
+  model: runtime-parity.yaml
   reference:
     type: canonical_contract
   registered_runtimes:
@@ -761,6 +724,7 @@ runtime_parity:
   - claude_skills
   - opencode
   - openai_plugin
+  - claude_plugin
   compared_categories:
   - behavior
   - capability
@@ -799,7 +763,7 @@ runtime_parity:
     not_viable: do_not_publish
   generate_separate_report_artifact: true
 build_system:
-  model: docs/build-system.md
+  model: README.md
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
   targets:
@@ -809,6 +773,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -840,6 +805,12 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -851,11 +822,9 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  runtime_target_contract: 2
 direct_build:
-  model: docs/direct-build.md
-  policy: src/runtime-policy/direct-build-policy.md
-  script: scripts/build_direct.py
-  delivery_manifest_schema: schemas/delivery-manifest.schema.json
+  script: scripts/build_distributions.py
   default_development_version: 0.0.0-dev
   github_required: false
   deliver:
@@ -867,11 +836,11 @@ direct_build:
   - plugin_zip_when_enabled
   - checksums
   - delivery_manifest
+  - claude_plugin_zip_when_enabled
   validate_before_delivery: true
 ci:
   workflow: .github/workflows/ci.yml
-  model: docs/ci-flow.md
-  policy: src/runtime-policy/ci-policy.md
+  model: docs/v2-development-plan.md
   triggers:
   - push
   - pull_request
@@ -888,172 +857,22 @@ ci:
   same_toolchain_as_release: true
   enabled: true
   default: true
-next_step_recommendation:
-  model: docs/next-step-recommendation.md
-  policy: src/runtime-policy/next-step-policy.md
-  schema: schemas/next-step-recommendation.schema.json
-  script: scripts/recommend_next_step.py
-  plan_is_guiding_not_mechanical: true
-  allow_types:
-  - planned
-  - corrective
-  - hygiene
-  - validation
-  - dependency
-  - release
-  - pause
-  priority_order:
-  - blockers
-  - project_integrity
-  - failed_validation
-  - hygiene
-  - corrective
-  - dependency
-  - planned
-  - release_readiness
-  allow_inserted_steps: true
-  allow_skip: true
-  allow_split: true
-  allow_merge: true
-  pause_only_for_unresolved_business_decision: true
-resume:
-  model: docs/resume-flow.md
-  policy: src/runtime-policy/resume-policy.md
-  schema: schemas/resume-result.schema.json
-  script: scripts/resume_project.py
-  supported: true
-  requires_previous_chat_history: false
-  read_order:
-  - gpt-project.yaml
-  - project-status.yaml
-  - docs/development-plan.md
-  - STATUS.md
-  - PROJECT.md
-  machine_status_is_authoritative: true
-  verify_before_continue:
-  - lint
-  - next_step_recommendation
-  legacy_mode: inventory_then_migrate
 release_readiness:
-  model: docs/release-readiness.md
-  policy: src/runtime-policy/release-readiness-policy.md
-  schema: schemas/release-readiness.schema.json
-  script: scripts/assess_release_readiness.py
-  report_template: templates/release-readiness.md.tpl
+  script: scripts/run_v2_ci_gate.py
   results:
   - ready
   - ready_with_warnings
   - blocked
   blocked_stops_release: true
   same_assessment_for_local_and_github: true
-new_project_experience:
-  model: docs/new-project-experience.md
-  runtime_strategy: peer_candidates
-  infer_runtime_targets: true
-  ask_user_only_for_business_constraints: true
-  allow_multiple_default_targets: true
-beginner_documentation:
-  getting_started: docs/getting-started.md
-  faq: docs/beginner-faq.md
-  policy: src/runtime-policy/beginner-experience-policy.md
-  target_audience: users_without_technical_gpt_build_knowledge
-  technical_choices_inferred_when_possible: true
-  project_zip_is_continuation_artifact: true
-existing_project_migration:
-  model: docs/existing-project-migration-experience.md
-  policy: src/runtime-policy/existing-project-migration-policy.md
-  script: scripts/migrate_project_for_runtime.py
-  result_schema: schemas/existing-project-migration-result.schema.json
-  natural_language_intent: true
-  apply_safe_changes_when_explicitly_requested: true
-  ask_only_for_unresolved_business_or_semantic_choices: true
-  supported_targets:
-  - opencode
-  - plugin
-legacy_migration:
-  model: docs/legacy-migration-analysis.md
-  script: scripts/migrate_legacy_project.py
-  report_schema: schemas/legacy-migration-report.schema.json
-  source_classes:
-  - L0
-  - L1
-  - L2
-  - L3
-  confidence_levels:
-  - safe_auto
-  - auto_with_warning
-  - manual_review
-  - not_applicable
-  preserve_domain_behavior: true
-  preserve_explicit_new_contracts: true
-  generated_runtime_files_are_not_canonical: true
-  scripts_are_not_tools_without_explicit_evidence: true
-  require_report_before_apply: true
-  idempotent: true
-reference_project_validation:
-  model: docs/reference-project-validation.md
-  case_schema: schemas/reference-project-case.schema.json
-  cases_root: evals/reference-projects
-  script: scripts/evaluate_reference_projects.py
-  reference_projects:
-  - Läroboksskaparen
-  - Tullverket Remiss
-  - ArchiMate Modeller
-  blocking: true
-  expected_case_count: 3
-end_to_end_testing:
-  model: docs/end-to-end-test.md
-  scenario_schema: schemas/e2e-scenario.schema.json
-  scenarios_root: evals/e2e
-  runner: scripts/run_e2e_blank_idea.py
-  blank_idea_scenario: evals/e2e/blank-idea-001.yaml
-  blocking: true
-  covers:
-  - analysis_profile
-  - development_plan
-  - project_contract
-  - project_status
-  - canonical_instruction
-  - runtime_strategy
-  - peer_runtime_candidates
-  - project_zip
-  - chat_zip
-  - custom_gpt_zip
-  - claude_project_zip
-  - claude_skills_zip
-  - checksums
-  - delivery_manifest
-architecture:
-  model: architecture.yaml
-  review: docs/architecture-simplification-review.md
-  shared_library: scripts/lib/project_model.py
-  canonical_decision_logic: true
-  thin_cli_wrappers: true
-release_candidate:
-  version: 1.0.0-rc.1
-  model: docs/release-candidate.md
-  policy: src/runtime-policy/release-candidate-policy.md
-  schema: schemas/release-candidate.schema.json
-  validator: scripts/validate_release_candidate.py
-  prerelease: true
-  stable: false
-  next_after_pass: 30
-stable_release:
-  version: 1.0.0
-  model: docs/stable-release.md
-  policy: src/runtime-policy/stable-release-policy.md
-  schema: schemas/stable-release.schema.json
-  validator: scripts/validate_stable_release.py
-  stable: true
-  maintenance_mode_after_release: true
 lifecycle:
   state: stable
-  stable_version: 1.0.0
+  stable_version: 2.2.2
   development_plan_completed: true
   maintenance_mode: true
 migration:
-  target: gpt-builder-1.6.33
-  source: gpt-builder-1.5.1
+  target: gpt-builder-1.7.1
+  source: gpt-builder-1.6.33
   model_semantics: EA Stödjare v2.0 retained
-  review: Three modular Skills with explicit runtime script dependencies and an optional
-    separately packaged EA runtime Engine for hosts without direct script execution
+  review: Three existing modular Skills; Claude Plugin and generated start router;
+    EA Engine retained; host acceptance pending.

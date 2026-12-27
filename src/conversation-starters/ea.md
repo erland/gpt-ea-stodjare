@@ -1,0 +1,3 @@
+- Öppna mitt EA-projekt och identifiera dess profil och metamodell.
+- Analysera underlaget och föreslå EA-kandidater med evidens.
+- Kvalitetssäkra modellen och generera dokumentation från YAML.

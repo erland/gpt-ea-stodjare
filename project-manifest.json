@@ -30,31 +30,31 @@
       "path": ".github/actions/setup-gpt-engine/action.yml",
       "role": "support",
       "required": false,
-      "sha256": "d2f8df3449df97c3f41a6f45664ddc168557d3f91e32489161360e8c2a4d52be"
+      "sha256": "d9073a34a345b20ba441a5188889c555658637c33a7f8c664208457963c4955c"
     },
     {
       "path": ".github/workflows/build-artifacts.yml",
       "role": "support",
       "required": false,
-      "sha256": "29de5e00c49daffe2b6da3191dbb52f6319e5e1ddbc954480d13c77db19eb847"
+      "sha256": "8f6ea38da1e1ba538995417a141e574fc76f256ad85791b68a41bf00b097df51"
     },
     {
       "path": ".github/workflows/build-distributions.yml",
       "role": "support",
       "required": false,
-      "sha256": "2151ffb476175adea92e6b2f2acd653c6fe166d72c9be03924820d18f8526c10"
+      "sha256": "a4da5bb961bd7511cb4634e08a1206d96a487b12b7304a322c2a60e03eb64304"
     },
     {
       "path": ".github/workflows/ci.yml",
       "role": "support",
       "required": false,
-      "sha256": "c7b58ed6339bb820892833399eba654fad9f326dd27cdf9b7029fac5691bd9ef"
+      "sha256": "58e9ebadaa7cca047cd957bc44d2af8406c3f75b4198c3b95d20b80083b34afa"
     },
     {
       "path": ".github/workflows/release.yml",
       "role": "support",
       "required": false,
-      "sha256": "f4fc1faf7feab04dd25695d708fd4ef29a6063f9f7cb57a7415fce5cb60f4400"
+      "sha256": "61039f11ec116c4fd8d346b27a9ed66de5e097c01135b374384de9a68adf3663"
     },
     {
       "path": ".gitignore",
@@ -66,7 +66,7 @@
       "path": "CHANGELOG.md",
       "role": "documentation_source",
       "required": false,
-      "sha256": "3ece23aa2e36e44b93c3050de4008bdafaf2dd2298ac37fac0493c0d06bdf985"
+      "sha256": "2c78a3b5045cdeb6472fc28f9feaabb739b65b4d0b363970dc69e4f6bb6c535b"
     },
     {
       "path": "MIGRATION-CI-1.6.33.md",
@@ -75,22 +75,34 @@
       "sha256": "69d0186e214483ab11b8616c19491e68f7f1c7c8c8c06fa4f5308584d91f13ee"
     },
     {
+      "path": "PROJECT.md",
+      "role": "support",
+      "required": false,
+      "sha256": "f45670478bece83adb33b5a66a9f00342fba8c728ca2480fd96d78717473b1b3"
+    },
+    {
       "path": "PROJECT_STATUS.md",
       "role": "documentation_source",
       "required": true,
-      "sha256": "b29ff2891b906ada1da790955a792ca31fae6ef9991fdd56bd5e090a164074ea"
+      "sha256": "38ff6dcfacf7a37fffea3b9ec38d65b46c20480293ad8c4efd2d986680aa9886"
     },
     {
       "path": "README.md",
       "role": "documentation_source",
       "required": true,
-      "sha256": "6a88fb8b400f4e0575892c9f92116400f6ac3d850fe8820f129774b1e9b9022e"
+      "sha256": "58cc74bdb4b1460e2b020ea749fb3807faa983bb0a2795f065f7414db4b52ec8"
+    },
+    {
+      "path": "STATUS.md",
+      "role": "support",
+      "required": false,
+      "sha256": "32aa399c069b4fd98f03bd5e52a0c54a064d8aa1b714d8187715cf8288b2796f"
     },
     {
       "path": "VERSION",
       "role": "support",
       "required": false,
-      "sha256": "c28fcca53637bc88e124af1725df13cb98c69dedefd62fb3cdbe1cdb6b760624"
+      "sha256": "a42caf4a54bbbe27aa45b6efbc6356c5e299b19763e728b6cdb7201b02ebbe36"
     },
     {
       "path": "actual-state/README.md",
@@ -774,7 +786,7 @@
       "path": "docs/v2-development-plan.md",
       "role": "documentation_source",
       "required": false,
-      "sha256": "a4d8b0176bb725b48a8f1350735b0e84440b67697df7eb4e880adbf078aee4d6"
+      "sha256": "3670f5b1c904c7e9eac122881a64bd41b52441612b78895fb053da2564ef439b"
     },
     {
       "path": "docs/v2-migration-notes.md",
@@ -1824,7 +1836,7 @@
       "path": "gpt-project.yaml",
       "role": "support",
       "required": false,
-      "sha256": "c3850c170d8c62378aedb22cc59c8070c9820a437498b8e945b1a8590ab0c4c4"
+      "sha256": "7b174a4c9167b3f1067b93af4c42ba9b1f7ae3d4f7d97e13e07508f15dbc3075"
     },
     {
       "path": "knowledge/change-control.md",
@@ -1929,6 +1941,12 @@
       "sha256": "16d1a3cc13c8a4db3d00dc7b34074e5570041630922165f57ce03c504397cb06"
     },
     {
+      "path": "migration/MIGRATION-1.7.1.md",
+      "role": "support",
+      "required": false,
+      "sha256": "b82d0f05572b511fefd15d22ac99c6e64d7fb8bd7f619161a9628dfdf6f7242a"
+    },
+    {
       "path": "model/capabilities.yaml",
       "role": "canonical_model",
       "required": true,
@@ -2022,7 +2040,7 @@
       "path": "project-status.yaml",
       "role": "support",
       "required": false,
-      "sha256": "23300f2be00c3daec911928f213fefc354640281137c9f0b88ac7ebc64e5ab59"
+      "sha256": "399a8df1dd6dc98d0f5d967437283b9b6127c0bf2142cb54fe0fb5e8c116dfec"
     },
     {
       "path": "requirements-dev.txt",
@@ -2040,7 +2058,19 @@
       "path": "runtime-parity.yaml",
       "role": "support",
       "required": false,
-      "sha256": "309068ce20bc4def568858e232500693ad8927125cfddc54aa7bd77272d1b964"
+      "sha256": "0f9287ebd55462f3aea6a88b2690f0dfdd3f54649f2d80c9ec86689eca14d4fd"
+    },
+    {
+      "path": "schemas/artifact-contract.schema.json",
+      "role": "support",
+      "required": false,
+      "sha256": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a"
+    },
+    {
+      "path": "schemas/capability-contract.schema.json",
+      "role": "support",
+      "required": false,
+      "sha256": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f"
     },
     {
       "path": "schemas/change-control.schema.json",
@@ -2181,10 +2211,28 @@
       "sha256": "46026f595ad296263677b15c8859c16d74f40c84eb14d8cdefce39faf26dd6db"
     },
     {
+      "path": "schemas/skill-contract.schema.json",
+      "role": "support",
+      "required": false,
+      "sha256": "18bf8eb0b2f4b183e11d2bb549074c0e6b4b88b24a7e17bdc7e43a7164c015c7"
+    },
+    {
+      "path": "schemas/tool-contract.schema.json",
+      "role": "support",
+      "required": false,
+      "sha256": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed"
+    },
+    {
       "path": "schemas/validation-report.schema.json",
       "role": "schema",
       "required": true,
       "sha256": "1488ffa5c2fa86e6c8a864e8bf583113599edc70ec003483bea72468969c0997"
+    },
+    {
+      "path": "schemas/workspace-state-contract.schema.json",
+      "role": "support",
+      "required": false,
+      "sha256": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d"
     },
     {
       "path": "scripts/assemble_runtime_eval_results.py",
@@ -2202,7 +2250,7 @@
       "path": "scripts/build_distributions.py",
       "role": "support",
       "required": false,
-      "sha256": "31640d15d8a154d704866ef959133ec74e1a5a20b396fd1dbc2deab6f8ee6406"
+      "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389"
     },
     {
       "path": "scripts/change_control.py",
@@ -2214,7 +2262,7 @@
       "path": "scripts/check_packaged_skill_dependencies.py",
       "role": "support",
       "required": false,
-      "sha256": "11c184ad0c745e06592efa0be3fee1fd6b7d6689456d5c28ce48ad40e25a80cd"
+      "sha256": "1e40bcd4adc60f2e7d804656cbf9df3322665721d76bdd342533c1eaf7f09926"
     },
     {
       "path": "scripts/detect_project_profile.py",
@@ -2328,7 +2376,7 @@
       "path": "scripts/run_v2_ci_gate.py",
       "role": "support",
       "required": false,
-      "sha256": "8d31d137aef6e1497f04f68d9689fdccb0d54ab29f9723b19850990ddc34290f"
+      "sha256": "55d0f21bb5b462ba3ab6b0a3766d46737786361674d00e48fa2e1bdbe7122469"
     },
     {
       "path": "scripts/run_workflow_conformance.py",
@@ -2352,7 +2400,13 @@
       "path": "scripts/validate_distributions.py",
       "role": "support",
       "required": false,
-      "sha256": "6cebde7ff3bb76b3188afdfda47ae700a9c472ef5291b40fee035c1e8c47cd9a"
+      "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b"
+    },
+    {
+      "path": "scripts/validate_generated_delivery.py",
+      "role": "support",
+      "required": false,
+      "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511"
     },
     {
       "path": "scripts/validate_project.py",
@@ -2364,13 +2418,31 @@
       "path": "scripts/validate_runtime_parity.py",
       "role": "support",
       "required": false,
-      "sha256": "e0b5bc4fff2214ee3835fb89c70cc3615530413f3b7ffee7aad357224f4cff15"
+      "sha256": "45dd5b149853f0cfe5df69ede3c118ac56b2c5aec359ca2ae10752fb8b2b308b"
     },
     {
       "path": "scripts/verify_v1_v2_migration.py",
       "role": "support",
       "required": false,
       "sha256": "2503ba909aa82168c534e4116cdca4a73e84752125e44f424936d721157a342a"
+    },
+    {
+      "path": "src/conversation-starters/ea.md",
+      "role": "support",
+      "required": false,
+      "sha256": "cd885610466c905a07044c7de5128f7dc39d50bc00210f9f7c69427c1b1dea23"
+    },
+    {
+      "path": "src/runtime-policy/ea-runtime.md",
+      "role": "support",
+      "required": false,
+      "sha256": "9bf616f97ed2a50030706e7f22aa61e2e4fef1a2cf21b60aee69a861f10cf0df"
+    },
+    {
+      "path": "templates/README.claude-plugin.md.tpl",
+      "role": "support",
+      "required": false,
+      "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e"
     },
     {
       "path": "templates/markdown/capabilities-catalog.md",
@@ -2766,7 +2838,7 @@
       "path": "tests/release/test_release_contract.py",
       "role": "support",
       "required": false,
-      "sha256": "11e0045810afe656bb6be274573e8be555d66a14d265de073331c237432425b7"
+      "sha256": "15eb1c4ddb15eec44a9affecef914c014f5d790bfdb5726895a4f3f4066192bc"
     },
     {
       "path": "tests/release/test_skill_runtime_dependencies.py",
@@ -2784,7 +2856,7 @@
       "path": "tests/release/test_workflow_conformance_contract.py",
       "role": "support",
       "required": false,
-      "sha256": "d5bdffa2b54572153634ff7371b83a21484e16570f4bb36126d363953da58dd9"
+      "sha256": "0df1243f619735bac902bf63637a77b0f153e3ad598d8da8fda2daf378b49817"
     },
     {
       "path": "tests/scenarios/01-strategy-to-drivers-goals.md",

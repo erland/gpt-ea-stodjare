@@ -17,6 +17,7 @@ from pathlib import Path
 RUNTIMES = {
     "plugin": "skills/",
     "claude-skills": "skills/",
+    "claude-plugin": "skills/",
     "opencode": ".opencode/skills/",
     "chat": "assistant/skills/",
 }
@@ -98,6 +99,15 @@ def main() -> int:
         if not archive.is_file():
             errors.append(f"Missing distribution {archive.name}")
             continue
+        if runtime == "claude-plugin":
+            with zipfile.ZipFile(archive) as zf:
+                manifest = json.loads(zf.read(".claude-plugin/plugin.json"))
+                router = zf.read("skills/start/SKILL.md").decode("utf-8")
+                if manifest.get("name") != "ea-stodjare" or manifest.get("version") != args.version:
+                    errors.append("Claude Plugin manifest identity/version mismatch")
+                for skill in SKILLS:
+                    if f"/ea-stodjare:{skill}" not in router:
+                        errors.append(f"Claude Plugin start router missing {skill}")
         count, issues = audit(archive, prefix, cfg_scripts)
         checked += count
         errors.extend(issues)
