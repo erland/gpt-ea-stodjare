@@ -4,6 +4,7 @@ registered_runtimes:
   - chatgpt_chat
   - claude_project
   - claude_skills
+  - claude_plugin
   - opencode
   - openai_plugin
 compared_categories:
@@ -16,11 +17,12 @@ host_execution_verified: false
 runtimes:
   chatgpt_chat: {suitability: host_dependent, active: true}
   claude_project: {suitability: host_dependent, active: true}
+  claude_plugin: {suitability: host_dependent, active: true}
   claude_skills: {suitability: host_dependent, active: true}
   opencode: {suitability: host_dependent, active: true}
   openai_plugin: {suitability: host_dependent, active: true}
 notes:
-  - Alla fem distributioner byggs av samma kanoniska EA-instruktion och kontrolleras strukturellt.
+  - Alla sex distributioner byggs av samma kanoniska EA-instruktion och kontrolleras strukturellt.
   - Faktisk exekvering, verktygsåtkomst och persistent state måste verifieras separat i respektive värdmiljö.
   - Tidigare Custom GPT-distribution är historisk och inte längre aktiverad.
   - Projektfiler är auktoritativt tillstånd; chattminne ersätter inte projektets modell.

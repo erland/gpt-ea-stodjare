@@ -3,7 +3,10 @@ import json
 ROOT=Path(__file__).resolve().parents[2]
 
 def test_final_release_contract_is_complete():
-    assert (ROOT/'VERSION').read_text(encoding='utf-8').strip()=='2.0.0'
+    import yaml
+    version = (ROOT/'VERSION').read_text(encoding='utf-8').strip()
+    assert version == yaml.safe_load((ROOT/'gpt-project.yaml').read_text(encoding='utf-8'))['project']['version']
+    assert version.startswith('2.')
     manifest=json.loads((ROOT/'project-manifest.json').read_text(encoding='utf-8'))
     assert manifest['project']['revision'] >= 59
     assert manifest['project']['lifecycle_status']=='approved'

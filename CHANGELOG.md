@@ -1,3 +1,9 @@
+## 2.3.0 (kandidat)
+
+- Migrera distributionsmotorn till 1.7.1 och lägg till Claude Plugin med startskill.
+- Bevara EA v2.0-modellen och den separata EA Engine.
+- Utöka isolerad importkontroll och paritetsdeklaration till Claude Plugin.
+
 # Changelog
 
 ## [2.0.0] - 2026-08-25

@@ -2,7 +2,7 @@
 
 ## Aktuell status
 
-- **Release:** 2.0.0
+- **Senast publicerad release:** 2.2.2; **versionskandidat:** 2.3.0 (modellsemantik v2.0)
 - **Revision:** 60
 - **Livscykelstatus:** released / frozen
 - **Standardmetamodell:** v2.0
@@ -111,3 +111,9 @@ De 29 semantiska evalfallen är definierade och runtimeprotokollet är implement
 - Engine v2.2.2 paketerar explicita EA-referensresurser och ett representativt, oföränderligt testprojekt; användarens projekt levereras fortfarande separat.
 - Det verkliga Engine-självtestet provar profil, projektvalidering, kvalitetsregler, derived views, deterministisk dokumentgenerering samt planering och tillämpning av v1→v2-migration i temporära kopior. PDF/DOCX-kontroll kräver externa pandoc/LibreOffice och redovisas som blockerad om dessa saknas.
 - Den nya Engine-korrigeringen måste klara distributionsbygge och full CI före release. Verkliga Plugin-värdtester kvarstår.
+
+## GPT Byggaren 1.7.1
+
+Se [migrationsöversikten](migration/MIGRATION-1.7.1.md). Sex distributionsmål; host-acceptans fortsatt öppen.
+
+Lokal releasegrind: 17/17 steg godkända, 135 pytest-tester passerade, 95 isolerade skriptimporter passerade. Kanonisk lint: 0 fel och 0 varningar. GitHub CI och verklig host-acceptans återstår.

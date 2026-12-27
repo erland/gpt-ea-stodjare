@@ -1344,3 +1344,8 @@ Det gör det möjligt att:
 - fortsätta arbeta med äldre projekt,
 - migrera när det ger verklig nytta,
 - låta framtida verkliga projekt driva fram nya generella extensions i stället för att försöka förutse alla EA-behov i förväg.
+
+
+## Underhåll: distributionsmigration 2.3.0
+
+Ingen ändring av den avslutade v2.0-modellplanen. Se `migration/MIGRATION-1.7.1.md` för nya distributionsgrindar.

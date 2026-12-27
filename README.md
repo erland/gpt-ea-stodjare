@@ -1,6 +1,6 @@
 # EA Stödjare
 
-**Aktuell release:** **2.0.0**, revision 60  
+**Senast publicerade release:** **2.2.2**. Nästa versionskandidat: **2.3.0** (GPT Byggaren 1.7.1), modellrevision 60  
 **Status:** released / frozen  
 **Legacy:** v1.0.0-rc1 bevaras som fryst kompatibilitetsprofil
 
@@ -65,12 +65,12 @@ Se [`docs/metamodel-aware-generation.md`](docs/metamodel-aware-generation.md).
 
 ## Runtime-distributioner
 
-EA Stödjare har fem aktiva peer-distributioner från samma v2-semantik:
+EA Stödjare har sex aktiva peer-distributioner från samma v2-semantik:
 
 - **Chat ZIP** – instruktioner, Knowledge, schemas och projektrelaterade resurser.
-- **Claude Project** och **Claude Skills** – två separata Claude-distributioner.
+- **Claude Project**, **Claude Skills** och **Claude Plugin** – tre separata Claude-distributioner; pluginens startkommando är `/ea-stodjare:start`.
 - **OpenCode** – workspace-distribution.
-- **OpenAI Plugin** – skills-first `ready_runtime_dependent` runtime enligt GPT Byggaren 1.6.33.
+- **OpenAI Plugin** – skills-first `ready_runtime_dependent` runtime enligt GPT Byggaren 1.7.1.
 
 Pluginen kräver hostens fil read/write, code execution och persistent workspace-state för verifierade projektändringar. Projektfiler är auktoritativ state och chattminne är inte fallback. Aktuell extern research är ett villkorligt krav för standarder, ramverk, praxis och marknads-/produktdata.
 
@@ -111,7 +111,7 @@ Den genomförda utvecklingsplanen finns kvar i [`docs/v2-development-plan.md`](d
 
 ## Migration av GPT-distributioner (1.6.33, PR #8)
 
-Projektet har en separat migrationskopia med originalmodellen kvar och fem nya distributioner som genereras med den kanoniska GPT Byggaren-motorn 1.6.33. Se `migration/MIGRATION-1.6.33.md` och `PROJECT_STATUS.md`. Migreringen innebär inte att förändra EA Stödjares v2.0-modellsemantik. Äldre `custom-gpt/` behålls som kanonisk instruktionskälla, inte som aktiv sjätte distribution.
+Projektet har en separat migrationskopia med originalmodellen kvar och fem nya distributioner som genereras med den kanoniska GPT Byggaren-motorn 1.6.33. Se `migration/MIGRATION-1.6.33.md` och `PROJECT_STATUS.md`. Migreringen innebär inte att förändra EA Stödjares v2.0-modellsemantik. Äldre `custom-gpt/` behålls för Knowledge och historik; den nuvarande kanoniska instruktionen finns i `canonical/`. Custom GPT är inte en aktiv distribution.
 
 GitHub Actions CI med full pytest och distributionsbygge passerade på PR #8 den 6 november 2026. Externa funktionella värdtester återstår och byggvalidering ska inte tolkas som bevis på runtimeparitet.
 
@@ -127,15 +127,15 @@ Den modulära arkitekturen är aktiverad genom `instructions.mode: modular_skill
 
 De tre modulära Skillsen innehåller nu fullständiga, isolerade Python-importberoenden. Deras statiska resurser kan fortfarande inte garantera körbarhet i alla AI-värdar.
 
-För OpenAI Plugin i ChatGPT Chat, när värden inte kan köra de inbyggda Skill-skripten direkt, används en separat, versionsbunden `ea-stodjare-engine-<version>.zip`. Den är **EA Stödjares runtimeverktyg**, inte GPT Byggarens distributionsmotor `gpt-byggaren-engine-1.6.33.zip`.
+För OpenAI Plugin i ChatGPT Chat, när värden inte kan köra de inbyggda Skill-skripten direkt, används en separat, versionsbunden `ea-stodjare-engine-<version>.zip`. Den är **EA Stödjares runtimeverktyg**, inte GPT Byggarens distributionsmotor `gpt-byggaren-engine-1.7.1.zip`.
 
 Vid publicerad version 2.2.1 hämtas [EA Engine ZIP](https://github.com/erland/gpt-ea-stodjare/releases/download/v2.2.1/ea-stodjare-engine-2.2.1.zip) från samma release som Plugin ZIP och bifogas i ChatGPT när körning krävs och direktåtkomst saknas. ZIP:en valideras med `engine-package.json`, filernas SHA-256 och `python scripts/selftest_ea_engine.py`. Exekvering kräver kompatibel Python-miljö och deklarerade PyYAML/jsonschema/referencing-beroenden; ingen bifogad ZIP garanterar åtkomst till ett användarprojekt eller externa system.
 
-Bygget kör `scripts/check_packaged_skill_dependencies.py` efter kanonisk distributionsvalidering. Den kontrollerar de fyra runtimes som innehåller fristående Skill-skript (Chat ZIP, Plugin, Claude Skills och OpenCode), deras isolerade importer samt Engine ZIP:ens självtest. Claude Project använder istället sammanställda instruktioner.
+Bygget kör `scripts/check_packaged_skill_dependencies.py` efter kanonisk distributionsvalidering. Den kontrollerar de fem runtimes som innehåller fristående Skill-skript (Chat ZIP, Plugin, Claude Skills, Claude Plugin och OpenCode), deras isolerade importer samt Engine ZIP:ens självtest. Claude Project använder istället sammanställda instruktioner.
 
 ## Ett kanoniskt projektpaket (från och med distributionsrelease 2.2.1)
 
-GitHub Release innehåller ett komplett projektarkiv, `ea-stodjare-project-<version>.zip`, skapat av GPT Byggarens kanoniska motor. De fem runtimearkiven och den separata `ea-stodjare-engine-<version>.zip` publiceras bredvid projektpaketet. Tidigare `ea-stodjare-<version>.zip` skapades av det äldre `scripts/package_release.py` och publiceras inte längre automatiskt. Skriptet behålls som historiskt verktyg för äldre arbetsflöden och tas inte bort innan eventuella externa beroenden har bedömts.
+GitHub Release innehåller ett komplett projektarkiv, `ea-stodjare-project-<version>.zip`, skapat av GPT Byggarens kanoniska motor. De sex runtimearkiven och den separata `ea-stodjare-engine-<version>.zip` publiceras bredvid projektpaketet. Tidigare `ea-stodjare-<version>.zip` skapades av det äldre `scripts/package_release.py` och publiceras inte längre automatiskt. Skriptet behålls som historiskt verktyg för äldre arbetsflöden och tas inte bort innan eventuella externa beroenden har bedömts.
 
 Releasegrinden packar upp och strukturvaliderar nu just det kanoniska projektarkivet. Det äldre `.release.json`-sidopaketet produceras inte heller av releaseflödet. `DELIVERY-MANIFEST.json` och `SHA256SUMS.txt` fortsätter att levereras från GPT Byggaren.
 
@@ -146,3 +146,7 @@ Från och med v2.2.2 innehåller `ea-stodjare-engine-<version>.zip` inte bara Py
 Vid körning ska `--repo-root` eller motsvarande peka på uppackad Engine-rot och `--project-root` på ett användarprojekt eller en arbetskopia. Engine ersätter inte användarens data och ingen vanlig modelländring görs av självtestet. Plugin för v2.2.2 ska hänvisa till motsvarande versionsbunden Engine ZIP från samma GitHub Release.
 
 `python scripts/selftest_ea_engine.py` verifierar SHA-256/importer och exekverar nu också profilidentifiering, strukturvalidering, QA-upplösning, härledda vyer, deterministisk Markdown/Confluence, och v1→v2-migrering mot en temporär kopia av det medföljande testprojektet. Dokumentexport provas när både pandoc och LibreOffice är installerade; annars redovisas just det steget som `BLOCKED`, inte `PASS`. Fullständiga hosttester i ChatGPT Plugin måste fortfarande göras separat.
+
+## Distributionsmigration 2.3.0
+
+Byggmotorn är låst till GPT Byggaren 1.7.1. Sex runtimeformat byggs, inklusive Claude Plugin (`/ea-stodjare:start`). EA:s tre befintliga skills, modellsemantik och separata EA Engine kvarstår. Se [migrationsöversikten](migration/MIGRATION-1.7.1.md) och [status](PROJECT_STATUS.md). Värdtester och releasegrindar kvarstår tills de faktiskt passerat.
