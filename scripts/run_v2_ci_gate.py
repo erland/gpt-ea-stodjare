@@ -70,15 +70,17 @@ def main() -> int:
     ap.add_argument("--project-root", type=Path, default=Path.cwd())
     ap.add_argument("--mode", choices=["ci", "release"], default="ci")
     ap.add_argument("--version", help="Release/distributionsversion. Default: VERSION-filen.")
-    ap.add_argument("--report-file", type=Path)
+    ap.add_argument("--report-file", type=Path, help="Valideringsrapport utanför distributionskatalogen dist/ (t.ex. build/v2-release-gate.json).")
     ap.add_argument("--full-pytest", action="store_true", help="Kör hela pytest-sviten som extra regressionsgrind.")
     args = ap.parse_args()
 
     root = args.project_root.resolve()
     version = normalize_version(args.version or (root / "VERSION").read_text(encoding="utf-8").strip())
     report_path = args.report_file
-    if report_path is not None and not report_path.is_absolute():
-        report_path = root / report_path
+    if report_path is not None:
+        report_path = (root / report_path).resolve()
+        if report_path.is_relative_to((root / "dist").resolve()):
+            ap.error("--report-file måste ligga utanför dist/ (använd build/); distributionsfilerna checksummeras under byggsteget.")
 
     report: dict[str, Any] = {
         "schema_version": "1.0",

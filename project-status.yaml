@@ -1,8 +1,8 @@
 schema_version: 1
 project_id: ea-stodjare
-version: 2.3.0
+version: 2.3.1
 phase: migration
-status: local_release_gate_passed_ci_and_host_pending
+status: release_build_fix_pending_ci_and_host
 current_step: verify-host-parity-and-ci
 blocking_issues:
 - github_ci_unverified

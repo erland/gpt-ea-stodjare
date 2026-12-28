@@ -54,7 +54,7 @@
       "path": ".github/workflows/release.yml",
       "role": "support",
       "required": false,
-      "sha256": "61039f11ec116c4fd8d346b27a9ed66de5e097c01135b374384de9a68adf3663"
+      "sha256": "fb652951f2d0600bbf44f1741f781c2bd8c1dba2e575732a89b3866180cdf8f9"
     },
     {
       "path": ".gitignore",
@@ -66,7 +66,7 @@
       "path": "CHANGELOG.md",
       "role": "documentation_source",
       "required": false,
-      "sha256": "2c78a3b5045cdeb6472fc28f9feaabb739b65b4d0b363970dc69e4f6bb6c535b"
+      "sha256": "edcc2c76b2476492b63e8bcfaece662ed17c17568cfd0a68ecd3ab8f1c4e49c1"
     },
     {
       "path": "MIGRATION-CI-1.6.33.md",
@@ -78,19 +78,19 @@
       "path": "PROJECT.md",
       "role": "support",
       "required": false,
-      "sha256": "f45670478bece83adb33b5a66a9f00342fba8c728ca2480fd96d78717473b1b3"
+      "sha256": "e623061e9da5dc15cd6dc2cd38adc67d5a4359d76782eef7f3414ef3e082790d"
     },
     {
       "path": "PROJECT_STATUS.md",
       "role": "documentation_source",
       "required": true,
-      "sha256": "38ff6dcfacf7a37fffea3b9ec38d65b46c20480293ad8c4efd2d986680aa9886"
+      "sha256": "d46cb23c60bd8b7defddb03960680c063bd43aa4c0f53d0fb993c611a7327fa0"
     },
     {
       "path": "README.md",
       "role": "documentation_source",
       "required": true,
-      "sha256": "58cc74bdb4b1460e2b020ea749fb3807faa983bb0a2795f065f7414db4b52ec8"
+      "sha256": "7ef3bd01b2ae0634e112dde00c905d7c6ad636497da87eb37b18a058c21370ed"
     },
     {
       "path": "STATUS.md",
@@ -102,7 +102,7 @@
       "path": "VERSION",
       "role": "support",
       "required": false,
-      "sha256": "a42caf4a54bbbe27aa45b6efbc6356c5e299b19763e728b6cdb7201b02ebbe36"
+      "sha256": "ad8650bc9057d9dfd809961b69dbad640c288d809fa44437d44d83d3b118c821"
     },
     {
       "path": "actual-state/README.md",
@@ -1836,7 +1836,7 @@
       "path": "gpt-project.yaml",
       "role": "support",
       "required": false,
-      "sha256": "7b174a4c9167b3f1067b93af4c42ba9b1f7ae3d4f7d97e13e07508f15dbc3075"
+      "sha256": "dabeabb7880532fc0b7f83cf9c63643a9187c6d91de423216f86cb26df3e396c"
     },
     {
       "path": "knowledge/change-control.md",
@@ -2040,7 +2040,7 @@
       "path": "project-status.yaml",
       "role": "support",
       "required": false,
-      "sha256": "399a8df1dd6dc98d0f5d967437283b9b6127c0bf2142cb54fe0fb5e8c116dfec"
+      "sha256": "725bf1964f1d6d9011a41d146c68b32f1da9db489b4ee399ecba55693cb273e9"
     },
     {
       "path": "requirements-dev.txt",
@@ -2376,7 +2376,7 @@
       "path": "scripts/run_v2_ci_gate.py",
       "role": "support",
       "required": false,
-      "sha256": "55d0f21bb5b462ba3ab6b0a3766d46737786361674d00e48fa2e1bdbe7122469"
+      "sha256": "3a847779cc59c012fe1670b86c31b35a80113d4cebab04c7ebf374d2ba781af0"
     },
     {
       "path": "scripts/run_workflow_conformance.py",
@@ -2850,7 +2850,7 @@
       "path": "tests/release/test_v2_ci_release_gate.py",
       "role": "support",
       "required": false,
-      "sha256": "7a2f84853fe79860a8b89bf12afaecd5a30ce3c4f172db7544463ea9c4142006"
+      "sha256": "414e0f8347355ce7e0223ef4e5f1446fcc9703d0c215ff4c615c1a2fd13d159b"
     },
     {
       "path": "tests/release/test_workflow_conformance_contract.py",

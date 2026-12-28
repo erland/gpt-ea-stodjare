@@ -57,13 +57,13 @@ jobs:
 
       - name: Run mandatory v2 release gate
         run: |
-          mkdir -p dist
+          # Keep the mutable gate report outside the checksummed distribution directory.
           python scripts/run_v2_ci_gate.py \
             --project-root . \
             --mode release \
             --version "${RELEASE_TAG#v}" \
             --full-pytest \
-            --report-file dist/v2-release-gate.json
+            --report-file build/v2-release-gate.json
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
@@ -73,7 +73,7 @@ jobs:
             dist/*.zip
             dist/SHA256SUMS.txt
             dist/DELIVERY-MANIFEST.json
-            dist/v2-release-gate.json
+            build/v2-release-gate.json
           if-no-files-found: error
 
       - name: Publish verified release assets
@@ -83,7 +83,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          assets=(dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json dist/v2-release-gate.json)
+          assets=(dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json build/v2-release-gate.json)
           if (( ${#assets[@]} == 0 )); then
             echo 'No release assets were produced' >&2; exit 1
           fi

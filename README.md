@@ -1,6 +1,6 @@
 # EA Stödjare
 
-**Senast publicerade release:** **2.2.2**. Nästa versionskandidat: **2.3.0** (GPT Byggaren 1.7.1), modellrevision 60  
+**Senast komplett byggda release:** **2.2.2**. Release v2.3.0 saknar distributionsartefakter efter ett misslyckat releasebygge. Nästa versionskandidat: **2.3.1** (GPT Byggaren 1.7.1), modellrevision 60  
 **Status:** released / frozen  
 **Legacy:** v1.0.0-rc1 bevaras som fryst kompatibilitetsprofil
 

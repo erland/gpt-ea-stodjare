@@ -83,3 +83,23 @@ def test_gate_help_is_runnable():
     assert proc.returncode == 0
     assert "--mode" in proc.stdout
     assert "--report-file" in proc.stdout
+
+
+def test_release_report_is_separate_from_distribution_manifest():
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    assert "--report-file build/v2-release-gate.json" in release
+    assert "dist/v2-release-gate.json" not in release
+    assert release.count("build/v2-release-gate.json") == 3  # gate, artifact upload, release upload
+
+
+def test_gate_rejects_mutable_report_inside_dist_before_running_steps(tmp_path):
+    for path in ("dist/v2-release-gate.json", "build/../dist/nested/report.json",
+                 str(tmp_path / "dist" / "absolute.json")):
+        proc = subprocess.run(
+            ["python3", str(GATE), "--project-root", str(tmp_path),
+             "--mode", "release", "--version", "2.3.1", "--report-file", path],
+            cwd=ROOT, text=True, capture_output=True,
+        )
+        assert proc.returncode == 2
+        assert "utanför dist/" in proc.stderr
+        assert not (tmp_path / "dist").exists()

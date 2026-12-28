@@ -2,7 +2,7 @@
 
 ## Aktuell status
 
-- **Senast publicerad release:** 2.2.2; **versionskandidat:** 2.3.0 (modellsemantik v2.0)
+- **Senast komplett byggda release:** 2.2.2; **versionskandidat:** 2.3.1 (modellsemantik v2.0)
 - **Revision:** 60
 - **Livscykelstatus:** released / frozen
 - **Standardmetamodell:** v2.0
@@ -117,3 +117,7 @@ De 29 semantiska evalfallen är definierade och runtimeprotokollet är implement
 Se [migrationsöversikten](migration/MIGRATION-1.7.1.md). Sex distributionsmål; host-acceptans fortsatt öppen.
 
 Lokal releasegrind: 17/17 steg godkända, 135 pytest-tester passerade, 95 isolerade skriptimporter passerade. Kanonisk lint: 0 fel och 0 varningar. GitHub CI och verklig host-acceptans återstår.
+
+## Releasefix 2.3.1
+
+Release v2.3.0 avbröts eftersom den löpande releasegrindsrapporten i `dist/` ändrades efter att distributionsmanifestet skrevs. Rapporten ligger nu i `build/` och publiceras separat som revisionsunderlag, utan att förorena det kanoniska distributionsmanifestet. En ny patchrelease rekommenderas eftersom v2.3.0 redan taggats.
