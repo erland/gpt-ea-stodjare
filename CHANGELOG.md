@@ -1,3 +1,9 @@
+## 2.3.1 (kandidat)
+
+- Separera den muterbara releasegrindsrapporten från den checksummade distributionskatalogen.
+- Avvisa rapportvägar under `dist/` före körning och lägg till regressionstester.
+- Behåll releasegrindarna och publicera rapporten separat.
+
 ## 2.3.0 (kandidat)
 
 - Migrera distributionsmotorn till 1.7.1 och lägg till Claude Plugin med startskill.

@@ -3,7 +3,7 @@ project:
   id: ea-stodjare
   name: EA Stödjare
   language: sv
-  version: 2.3.0
+  version: 2.3.1
   description: Enterprise architecture-stöd med verifierbar kanonisk YAML-modell,
     evidens, metamodell och kontrollerad migrering.
 development:
